@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from astropy.io import fits
 import os
+import argparse
 
 def gaussian_streak(image_size, center, length, width, direction, angle_deg, intensity):
     """
@@ -32,12 +33,14 @@ def gaussian_streak(image_size, center, length, width, direction, angle_deg, int
 
     return streak
 
-# Parameters
-image_size = (256, 256)  # Increased image size for multiple streaks
-num_streaks = 10
+parser = argparse.ArgumentParser(description="Generate synthetic asteroid streak FITS images.")
+parser.add_argument("--output-dir", default=os.path.join("data", "Synthetic Streaks"))
+parser.add_argument("--num-streaks", type=int, default=10)
+args = parser.parse_args()
 
-# Directory to save the images
-save_dir = r"C:\Users\avsk1\OneDrive\Desktop\coding\more code\Synthetic Streaks"
+image_size = (256, 256)
+num_streaks = args.num_streaks
+save_dir = args.output_dir
 if not os.path.exists(save_dir):
     os.makedirs(save_dir)
 
